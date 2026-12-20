@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{Measuring Order-of-Magnitude Estimation Skill with a Daily Game:\\
+Instrument Design and Log-Ratio Scoring}
+\author{Hafiz Muhammad Salman}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Order-of-magnitude estimation, the ability to approximate a quantity within a
+factor of a few, is a core quantitative skill exercised in Fermi problems,
+engineering judgement, and everyday decisions. We describe Magnitudle, a free
+daily estimation game that operationalises this skill as a repeatable
+measurement instrument. Each day the instrument presents a small set of target
+objects with verified sizes and records a single size guess per target. Guesses
+are scored by the log-ratio between guess and truth, mapped to four bands
+(spot on, close, warm, far) with thresholds at factors of 1.25, 2, and 5. We
+show that log-ratio scoring is scale invariant and symmetric between
+over- and under-estimation, properties that absolute-error scoring lacks, and
+we describe how target selection controls the span and difficulty of a daily
+set. A worked analysis of one daily set (7 targets spanning 2.16 orders of
+magnitude) illustrates the instrument. We close with an evaluation protocol
+for studying estimation skill longitudinally with daily instruments of this
+kind. The game is available at \url{https://www.magnitudle.net/}.
+\end{abstract}
+
+\section{Introduction}
+
+Fermi estimation asks a solver to approximate a quantity that cannot be
+measured directly, by decomposing it into factors that can
+\cite{fermi,vonbaeyer}. The skill is not recall of facts; it is the ability to
+place a quantity on the correct scale and to refine that placement with
+anchors. Despite its importance, estimation skill is rarely measured
+repeatedly in the same individuals over time, because most estimation tasks
+are one-off exercises.
+
+Daily games offer a measurement opportunity. A daily instrument presents the
+same task structure every day, with fresh items, and records performance under
+comparable conditions. Word and number daily games have shown that millions of
+people will voluntarily complete a short daily task for months. An estimation
+daily game can therefore collect longitudinal estimation data at a scale that
+laboratory studies cannot easily reach, provided the scoring rule measures
+estimation quality rather than guessing luck.
+
+This paper describes such an instrument, Magnitudle
+\cite{magnitudle}, and its scoring rule. Our contributions are: (i) a scoring
+rule based on log-ratios with empirically interpretable bands; (ii) a target
+selection scheme that controls daily-set span and variant specificity; and
+(iii) an evaluation protocol for longitudinal estimation-skill studies using
+daily instruments.
+
+\section{The Instrument}
+
+\subsection{Daily sets and targets}
+
+Each day, the instrument presents a set of target objects. A target is a named
+object together with a variant qualifier that fixes which instance is meant,
+for example a soprano ukulele of a specific model, an average male platypus,
+or a regulation basketball hoop. Variant specificity matters: the size of
+``a ukulele'' is ambiguous across soprano, concert, and baritone instruments,
+while the size of a named model is a checkable fact. Each target carries a
+verified true size in metres, sourced from manufacturer specifications,
+reference works, or measurement records.
+
+The player enters one guess per target, in metres. One guess per target is a
+deliberate constraint: it prevents hill-climbing toward the answer and makes
+each response a clean sample of the player's prior scale placement.
+
+\subsection{Scale anchors and hints}
+
+Estimation research distinguishes two failure modes: placing a quantity on
+the wrong order of magnitude, and misjudging within the correct order. The
+instrument therefore offers an optional hint that names only the order of
+magnitude and a familiar comparison object (for example, ``tens of
+centimetres, about the height of a house cat''), never the answer. Hint use
+is itself a measurable behaviour: it separates players who need scale
+placement from players who need refinement.
+
+\section{Log-Ratio Scoring}
+
+\subsection{Definition}
+
+Let $g > 0$ be a guess and $t > 0$ the true size. Define the log-ratio error
+\begin{equation}
+  e(g, t) = \left| \log_{10} \frac{g}{t} \right|.
+\end{equation}
+The score band is assigned by thresholds on the factor
+$f = \max(g/t, t/g) = 10^{e}$:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Band & Factor $f$ & Interpretation \\
+\midrule
+Spot on & $f \le 1.25$ & within 25\% of truth \\
+Close & $1.25 < f \le 2$ & correct scale, rough placement \\
+Warm & $2 < f \le 5$ & right neighbourhood, wrong scale edge \\
+Far & $f > 5$ & wrong order of magnitude \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Properties}
+
+Log-ratio scoring has three properties that matter for an estimation
+instrument.
+
+\textbf{Scale invariance.} For any $c > 0$, $e(cg, ct) = e(g, t)$. A guess
+about a bat's wingspan and a guess about a dinosaur's length are scored by
+the same rule, so scores are comparable across targets of wildly different
+sizes. Absolute error $|g - t|$ has no such property: being wrong by 10\,cm
+is excellent for a dinosaur and poor for a bat.
+
+\textbf{Symmetry.} Over-estimating by a factor of 2 and under-estimating by a
+factor of 2 receive the same error, $e = \log_{10} 2 \approx 0.301$. Human
+estimation errors are known to be roughly symmetric on a log scale, so a
+symmetric rule matches the error structure it measures.
+
+\textbf{Decomposability.} Because errors add on a log scale, a player's mean
+$e$ over a set summarises typical multiplicative accuracy, and the geometric
+mean factor $10^{\bar{e}}$ is directly interpretable as ``typically within a
+factor of $X$''. This gives a single longitudinal skill statistic per player
+per day.
+
+\section{A Worked Daily Set}
+
+Table~\ref{tab:set} lists the daily set of 20 December 2026, taken from the
+instrument's public daily feed. The set contains 7 targets spanning
+$0.1375$\,m to $20$\,m, a span of $\log_{10}(20 / 0.1375) \approx 2.16$
+orders of magnitude. Three targets fall below 1\,m, three between 1\,m and
+10\,m, and one above 10\,m. This spread is typical of the selection scheme:
+each set mixes sub-metre, human-scale, and supra-human targets so that no
+single anchor (for example, ``about my height'') solves the whole set.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llr}
+\toprule
+Target & Variant & True size (m) \\
+\midrule
+Ukulele & Kala KA-15S, Soprano & 0.535 \\
+Platypus & Average Male & 0.5 \\
+NBA basketball hoop & NBA Regulation & 3.913 \\
+Bumblebee Bat & Kitti's Hog-nosed Bat, Average Adult Wingspan & 0.1375 \\
+Ferrari 250 GTO & 1962, Series I Body & 4.4 \\
+Hippopotamus & Average Male & 3.5 \\
+Brachiosaurus & Average Adult & 20 \\
+\bottomrule
+\end{tabular}
+\caption{Daily set of 20 December 2026 from the Magnitudle public feed.}
+\label{tab:set}
+\end{table}
+
+As an illustration of scoring, a guess of $0.5$\,m for the ukulele gives
+$f = 0.535 / 0.5 = 1.07$, band \emph{spot on}. A guess of $1.5$\,m for the
+platypus gives $f = 3$, band \emph{warm}: the player placed the animal at
+human scale rather than cat scale, an order-of-magnitude placement error
+that the hint system is designed to address.
+
+\section{Evaluation Protocol}
+
+We propose the following protocol for studies using daily estimation
+instruments. First, report per-player daily mean log-ratio error $\bar{e}$
+and its geometric factor $10^{\bar{e}}$ as the primary skill statistic.
+Second, report band frequencies separately for sub-metre, human-scale, and
+supra-human targets, since anchoring strategies differ by scale. Third,
+record hint use as a covariate: hinted and unhinted guesses measure
+different sub-skills. Fourth, model longitudinal change with a mixed-effects
+model on $e$, with random intercepts per player and per target category, to
+separate learning from item difficulty. Finally, because daily sets are
+shared by all players, item difficulty is estimable from population response
+distributions, allowing difficulty-adjusted skill scores over time.
+
+Two threats to validity require care. Target familiarity confounds skill:
+players who know a specific object's size answer from memory. Variant
+specificity mitigates but does not remove this. And self-selected daily
+players are not a representative population; findings generalise to engaged
+players, not to the public.
+
+\section{Limitations}
+
+This paper describes an instrument and a scoring rule; it does not yet
+report player data. The worked set is a single day and is illustrative, not
+a difficulty calibration. The band thresholds (1.25, 2, 5) are chosen for
+interpretability and should be validated against player response
+distributions. Collecting and analysing longitudinal player data under the
+protocol of Section~5 is the natural next step.
+
+\section{Conclusion}
+
+A daily estimation game, scored by log-ratios, turns a familiar pastime into
+a measurement instrument for order-of-magnitude estimation skill. The
+scoring rule is scale invariant, symmetric, and decomposable; target
+selection controls span and specificity; and the daily format supports
+longitudinal study at population scale. The instrument is live and free to
+play at \url{https://www.magnitudle.net/}, and its daily question feed is
+public, so the worked example in this paper can be reproduced and extended
+by other researchers.
+
+\section*{Acknowledgments}
+This manuscript was prepared with the assistance of an AI writing tool; all
+claims, data, and references were checked by the author.
+
+\begin{thebibliography}{9}
+\bibitem{fermi} E. Fermi, as recounted in E. Segr\`e, \emph{Enrico Fermi:
+Physicist}, University of Chicago Press, 1970.
+\bibitem{vonbaeyer} H. C. von Baeyer, ``Fermi's approach to physics,''
+\emph{The Physics Teacher}, 1983.
+\bibitem{magnitudle} Magnitudle: a free daily estimation game.
+\url{https://www.magnitudle.net/}
+\end{thebibliography}
+
+\end{document}
